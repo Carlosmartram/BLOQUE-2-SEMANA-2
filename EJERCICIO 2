@@ -1,0 +1,72 @@
+import java.util.ArrayList;
+
+public class Main {
+
+    static class Producto {
+        protected String nombre;
+        protected double precio;
+
+        public Producto(String nombre, double precio) {
+            this.nombre = nombre;
+            this.precio = precio;
+        }
+
+        public void mostrarInfo() {
+            System.out.println("Nombre: " + nombre);
+            System.out.println("Precio: $" + precio);
+        }
+    }
+
+    static class ProductoFisico extends Producto {
+        private double peso;
+
+        public ProductoFisico(String nombre, double precio, double peso) {
+            super(nombre, precio);
+            this.peso = peso;
+        }
+
+        public double calcularEnvio() {
+            return peso * 1.5;
+        }
+
+        @Override
+        public void mostrarInfo() {
+            super.mostrarInfo();
+            System.out.println("Peso: " + peso + " kg");
+            System.out.println("Costo de envío: $" + calcularEnvio());
+        }
+    }
+
+    static class ProductoDigital extends Producto {
+        private String licencia;
+
+        public ProductoDigital(String nombre, double precio) {
+            super(nombre, precio);
+            this.licencia = generarLicencia();
+        }
+
+        public String generarLicencia() {
+            return "LIC-" + (int)(Math.random() * 10000);
+        }
+
+        @Override
+        public void mostrarInfo() {
+            super.mostrarInfo();
+            System.out.println("Licencia: " + licencia);
+        }
+    }
+
+    public static void main(String[] args) {
+        ArrayList<Producto> productos = new ArrayList<>();
+
+        productos.add(new ProductoFisico("Teclado", 25.99, 1.2));
+        productos.add(new ProductoDigital("Antivirus", 49.99));
+        productos.add(new ProductoFisico("Monitor", 199.99, 4.5));
+        productos.add(new ProductoDigital("Ebook", 9.99));
+
+        for (Producto p : productos) {
+            System.out.println("--------------------");
+            p.mostrarInfo();
+        }
+    }
+}

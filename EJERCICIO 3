@@ -1,0 +1,63 @@
+import java.util.ArrayList;
+
+public class Main {
+
+    static abstract class OperacionBancaria {
+        protected double monto;
+
+        public OperacionBancaria(double monto) {
+            this.monto = monto;
+        }
+
+        public abstract void ejecutar();
+    }
+
+    static class Deposito extends OperacionBancaria {
+        public Deposito(double monto) {
+            super(monto);
+        }
+
+        @Override
+        public void ejecutar() {
+            System.out.println("Depósito realizado por $" + monto);
+        }
+    }
+
+    static class Retiro extends OperacionBancaria {
+        public Retiro(double monto) {
+            super(monto);
+        }
+
+        @Override
+        public void ejecutar() {
+            System.out.println("Retiro realizado por $" + monto);
+        }
+    }
+
+    static class Transferencia extends OperacionBancaria {
+        private String cuentaDestino;
+
+        public Transferencia(double monto, String cuentaDestino) {
+            super(monto);
+            this.cuentaDestino = cuentaDestino;
+        }
+
+        @Override
+        public void ejecutar() {
+            System.out.println("Transferencia de $" + monto + " realizada a la cuenta " + cuentaDestino);
+        }
+    }
+
+    public static void main(String[] args) {
+        ArrayList<OperacionBancaria> operaciones = new ArrayList<>();
+
+        operaciones.add(new Deposito(500));
+        operaciones.add(new Retiro(200));
+        operaciones.add(new Transferencia(300, "Cuenta-12345"));
+        operaciones.add(new Deposito(1000));
+
+        for (OperacionBancaria op : operaciones) {
+            op.ejecutar();
+        }
+    }
+}
